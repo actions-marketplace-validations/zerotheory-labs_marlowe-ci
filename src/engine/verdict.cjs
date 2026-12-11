@@ -22,9 +22,18 @@ const {
 const { normalizeFinding, toSarifReport, toMarkdownReport } = require('../core/findings.cjs');
 const { getGitDiff } = require('./git-diff.cjs');
 const { detectGuardrailRegressions } = require('./regressions.cjs');
+const { runSemgrepReplay } = require('./semgrep-replay.cjs');
 const { loadBaseline, applyBaseline } = require('./baseline.cjs');
-const { isBeefilePath, isBpfSourcePath, auditBeefile, auditBpfUpatchSource } = require('../core/shirudo.cjs');
+const {
+  isBeefilePath,
+  isBpfSourcePath,
+  auditBeefile,
+  auditBpfUpatchSource,
+  auditShirudoCommands,
+  auditShirudoEvidenceJson
+} = require('../core/shirudo.cjs');
 const { scanAgentGuard } = require('../core/agent-guard.cjs');
+const { scanArtexEdgeSurface } = require('../core/artex-defense.cjs');
 
 const SEVERITY_RANK = { critical: 4, high: 3, medium: 2, low: 1, info: 0 };
 const SAFE_MEDIA_RE = /\.(?:png|jpe?g|webp|gif|svg|ico|mp4|webm|mov|woff2?|ttf|otf|pdf|lock)$/i;
@@ -41,42 +50,63 @@ const HIGH_CERTAINTY_SECRET_IDS = new Set([
 const ENTROPY_SECRET_RE = /\b([A-Za-z_][A-Za-z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD|PASSWD|CREDENTIAL|AUTH)[A-Za-z0-9_]*)\s*[:=]\s*['"]([A-Za-z0-9+/=_-]{20,128})['"]/i;
 const REACHABLE_STATIC_CATEGORIES = new Set(['deserialization', 'crypto', 'iac']);
 const AUTO_SCANNER_PRIORITY = ['gitleaks', 'semgrep', 'trivy', 'osv-scanner'];
+const TEST_OR_FIXTURE_PATH_RE = /(?:^|\/)(?:tests?|testing|__tests__|benchmarks?|fixtures?|testdata)\/|(?:\.(?:test|spec)\.[cm]?[jt]sx?|_test\.(?:go|py)|test_[^/]+\.py)$/i;
+const DEV_BUILD_SCRIPT_PATH_RE = /(?:^|\/)(?:build|scripts|tools|hack)\//i;
+const HTML_TEMPLATE_RE = /\.(?:html?|ejs|hbs|handlebars|njk|jinja2?|twig)$/i;
+const HTML_SCRIPT_OPEN_RE = /<script(?:\s+(?![^>]*type\s*=\s*['"](?:application\/(?:ld\+)?json|text\/(?:template|html|plain))['"])[^>]*)?>/i;
+const HTML_SCRIPT_CLOSE_RE = /<\/script>/i;
+const CLIENT_JS_RULE_IDS = new Set(['dynamic-code-exec', 'dom-xss', 'insecure-random', 'permissive-cors']);
 
 function scanTextLines(relPath, text, { allowedLines = null } = {}) {
-  const isDoc = /\.(?:md|mdx|rst|txt)$/i.test(relPath);
-  const isDemoOrTest = /(?:^|\/)(?:demo|example|sample)[-_][^/]*$|_test\.go$|\.(?:test|spec)\.[cm]?[jt]sx?$/i.test(relPath);
+  const isDoc = /\.(?:md|mdx|rst|txt)$/i.test(relPath) || /(?:^|\/)(?:docs|docs_src|documentation)\//i.test(relPath);
+  const isDemoOrTest = TEST_OR_FIXTURE_PATH_RE.test(relPath);
+  const isHtmlTemplate = HTML_TEMPLATE_RE.test(relPath);
+  let inScriptBlock = false;
   const secretHits = [];
   const codeHits = [];
   const lines = text.split('\n');
 
   for (let i = 0; i < lines.length; i++) {
     const lineNum = i + 1;
-    if (allowedLines && !allowedLines.has(lineNum)) continue;
     const raw = lines[i].replace(/\r$/, '');
+    let lineInScript = false;
+    if (isHtmlTemplate) {
+      const opensScript = HTML_SCRIPT_OPEN_RE.test(raw);
+      const closesScript = HTML_SCRIPT_CLOSE_RE.test(raw);
+      lineInScript = inScriptBlock || opensScript;
+      if (opensScript && !closesScript) inScriptBlock = true;
+      if (closesScript) inScriptBlock = false;
+    }
+    if (allowedLines && !allowedLines.has(lineNum)) continue;
     const trimmed = raw.trim();
     if (!trimmed || raw.length > 4000) continue;
 
+    const isCommentLine = trimmed.startsWith('//') || trimmed.startsWith('/*') || /^\*(?:\s|$)/.test(trimmed) || (trimmed.startsWith('#') && !trimmed.startsWith('#!'));
+
     let matchedSecret = false;
-    for (const rule of SECRET_RULES) {
-      if ((isDoc || isDemoOrTest) && !HIGH_CERTAINTY_SECRET_IDS.has(rule.id)) continue;
-      rule.regex.lastIndex = 0;
-      const m = rule.regex.exec(raw);
-      if (!m || (rule.filter && !rule.filter(...m))) continue;
-      matchedSecret = true;
-      secretHits.push({
-        title: rule.label,
-        severity: rule.severity,
-        category: 'secrets',
-        cwe: rule.cwe,
-        reachability: 'reachable',
-        location: `${relPath}:${lineNum}`,
-        evidence: redactSecrets(trimmed.slice(0, 220)).text,
-        remediation: 'Remove the hardcoded secret from source control, rotate the exposed credential, and inject it via environment secrets.'
-      });
-      break;
+    const restrictToHighCertaintySecrets = isDoc || (isHtmlTemplate && !lineInScript);
+    if (!isCommentLine && !isDemoOrTest) {
+      for (const rule of SECRET_RULES) {
+        if (restrictToHighCertaintySecrets && !HIGH_CERTAINTY_SECRET_IDS.has(rule.id)) continue;
+        rule.regex.lastIndex = 0;
+        const m = rule.regex.exec(raw);
+        if (!m || (rule.filter && !rule.filter(...m))) continue;
+        matchedSecret = true;
+        secretHits.push({
+          title: rule.label,
+          severity: rule.severity,
+          category: 'secrets',
+          cwe: rule.cwe,
+          reachability: 'reachable',
+          location: `${relPath}:${lineNum}`,
+          evidence: redactSecrets(trimmed.slice(0, 220)).text,
+          remediation: 'Remove the hardcoded secret from source control, rotate the exposed credential, and inject it via environment secrets.'
+        });
+        break;
+      }
     }
 
-    if (!matchedSecret && !isDoc && !isDemoOrTest) {
+    if (!matchedSecret && !isCommentLine && !isDoc && !isDemoOrTest && !(isHtmlTemplate && !lineInScript)) {
       const em = ENTROPY_SECRET_RE.exec(raw);
       if (
         em &&
@@ -98,10 +128,14 @@ function scanTextLines(relPath, text, { allowedLines = null } = {}) {
       }
     }
 
-    if (/\.(?:md|txt|lock|svg|css|map)$/i.test(relPath)) continue;
-    if (trimmed.length > 1000 || trimmed.startsWith('//') || (trimmed.startsWith('#') && !trimmed.startsWith('#!'))) continue;
+    if (isDemoOrTest || isDoc || isCommentLine || /\.(?:md|txt|lock|svg|css|map)$/i.test(relPath)) continue;
+    if (trimmed.length > 1000) continue;
 
     for (const rule of CODE_RULES) {
+      if (isHtmlTemplate) {
+        if (!lineInScript && !(rule.id === 'dom-xss' && /\bv-html\s*=/i.test(raw))) continue;
+        if (lineInScript && !CLIENT_JS_RULE_IDS.has(rule.id)) continue;
+      }
       if (!rule.regex.test(raw) || (rule.filter && !rule.filter(trimmed))) continue;
       codeHits.push({
         ruleId: rule.id,
@@ -161,7 +195,7 @@ function checkPackageJsonAddedRisk(relPath, fullText, addedLines = []) {
   return cantTell;
 }
 
-function normalizeFindingsList(rawFindings, workspaceRoot) {
+function normalizeFindingsList(rawFindings) {
   const seen = new Set();
   const out = [];
   for (const item of rawFindings) {
@@ -176,7 +210,8 @@ function normalizeFindingsList(rawFindings, workspaceRoot) {
       status: item.reachability === 'unverified' ? 'open' : 'verified'
     }, { playbook: 'ci', runId: 'marlowe-ci' });
     normalized.reachability = item.reachability || 'reachable';
-    const key = `${normalized.title.toLowerCase()}|${normalized.location.toLowerCase()}|${normalized.cwe}`;
+    if (item.commitSha) normalized.commitSha = item.commitSha;
+    const key = `${item.commitSha || ''}|${(normalized.ruleId || '').toLowerCase()}|${normalized.title.toLowerCase()}|${normalized.location.toLowerCase()}|${normalized.cwe}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(normalized);
@@ -184,23 +219,9 @@ function normalizeFindingsList(rawFindings, workspaceRoot) {
   return out.sort((a, b) => (SEVERITY_RANK[b.severity] || 0) - (SEVERITY_RANK[a.severity] || 0));
 }
 
-async function runAudit({
-  root = process.cwd(),
-  mode = 'diff',
-  staged = false,
-  baseRef = '',
-  files = null,
-  failOn = 'high',
-  queryOsv = true,
-  scanners = [],
-  scopeConfig = null,
-  baselinePath = '',
-  useBaseline = true,
-  signal = new AbortController().signal
-} = {}) {
-  const startedAt = Date.now();
-  const absRoot = await fs.realpath(path.resolve(root));
-  const scope = scopeConfig || await loadScopeConfig(absRoot);
+async function inspectWorkspace({
+  root: absRoot, mode, staged, baseRef, headRef, files, queryOsv, scanners, scope, signal
+}) {
   const rawFindings = [];
   const cantTellReasons = [];
   const dnaFlags = [];
@@ -223,7 +244,7 @@ async function runAudit({
       }
     }
   } else if (mode === 'diff') {
-    const diffRes = await getGitDiff(absRoot, { staged, baseRef });
+    const diffRes = await getGitDiff(absRoot, { staged, baseRef, headRef });
     if (!diffRes.inGitRepo) {
       cantTellReasons.push({
         code: 'not-git-repo',
@@ -232,25 +253,8 @@ async function runAudit({
         message: 'Not inside a Git repository; diff mode could not determine changed lines — re-run with --mode full.'
       });
       return {
-        verdict: 'cant-tell',
-        verdictLabel: "CAN'T TELL",
-        mode,
-        root: absRoot,
-        failOn,
-        scannedFiles: 0,
-        changedFiles: 0,
-        findings: [],
-        failingFindings: [],
-        baselinedFindings: [],
-        baselinedCount: 0,
-        baselinePath: '',
-        cantTellReasons,
-        dnaFlags: [],
-        dependencySummary: null,
-        scannerRuns: [],
-        sarif: toSarifReport({ workspace: absRoot, findings: [] }),
-        markdownReport: toMarkdownReport({ workspace: absRoot, scope, findings: [] }),
-        durationMs: Date.now() - startedAt
+        scannedPaths: [], changedPaths: [], rawFindings, cantTellReasons,
+        dnaFlags, dependencySummary: null, scannerRuns: []
       };
     }
 
@@ -295,7 +299,7 @@ async function runAudit({
     }
   }
 
-  let scannedFiles = 0;
+  const scannedPaths = [];
   const manifestPaths = [];
   const reachCache = new Map();
 
@@ -335,7 +339,7 @@ async function runAudit({
     } catch {
       continue;
     }
-    scannedFiles++;
+    scannedPaths.push(cand.relPath);
 
     if (baseName === 'package.json' && cand.addedLines?.length) {
       cantTellReasons.push(...checkPackageJsonAddedRisk(cand.relPath, text, cand.addedLines));
@@ -352,19 +356,44 @@ async function runAudit({
     rawFindings.push(...agentRes.findings);
     cantTellReasons.push(...agentRes.cantTellReasons);
 
-    if (isBeefilePath(cand.relPath)) {
-      const bfRes = await auditBeefile(cand.relPath, text, { root: absRoot });
-      rawFindings.push(...bfRes.findings);
-      cantTellReasons.push(...bfRes.cantTellReasons);
-    } else if (isBpfSourcePath(cand.relPath)) {
-      const bpfRes = auditBpfUpatchSource(cand.relPath, text);
-      rawFindings.push(...bpfRes.findings);
-      cantTellReasons.push(...bpfRes.cantTellReasons);
+    const artexRes = scanArtexEdgeSurface(cand.relPath, text, {
+      allowedLines: cand.allowedLines,
+      mode
+    });
+    rawFindings.push(...artexRes.findings);
+    cantTellReasons.push(...artexRes.cantTellReasons);
+
+    if (!TEST_OR_FIXTURE_PATH_RE.test(cand.relPath) || Array.isArray(files)) {
+      if (isBeefilePath(cand.relPath)) {
+        const bfRes = await auditBeefile(cand.relPath, text, { root: absRoot });
+        rawFindings.push(...bfRes.findings);
+        cantTellReasons.push(...bfRes.cantTellReasons);
+      } else if (isBpfSourcePath(cand.relPath)) {
+        const bpfRes = auditBpfUpatchSource(cand.relPath, text);
+        rawFindings.push(...bpfRes.findings);
+        cantTellReasons.push(...bpfRes.cantTellReasons);
+      } else if (/\.(?:sh|bash|zsh|ya?ml)$|(?:^|\/)(?:Makefile|Dockerfile|Containerfile)$/i.test(cand.relPath)) {
+        const cmdRes = auditShirudoCommands(cand.relPath, text, { allowedLines: cand.allowedLines });
+        rawFindings.push(...cmdRes.findings);
+        cantTellReasons.push(...cmdRes.cantTellReasons);
+      } else if (/(?:^|\/)(?:ev|evidence|attest|attestation)[^/]*\.json$/i.test(cand.relPath)) {
+        const evRes = auditShirudoEvidenceJson(cand.relPath, text);
+        if (evRes.isEvidence) {
+          rawFindings.push(...evRes.findings);
+          cantTellReasons.push(...evRes.cantTellReasons);
+        }
+      }
     }
 
     for (const hit of codeHits) {
       const reach = await inspectSourceReachability(absRoot, hit.path, hit.line, { cache: reachCache });
-      const hasExternalEntry = Boolean(reach?.entryKind) || REACHABLE_STATIC_CATEGORIES.has(hit.category);
+      const isDevBuildCliOnly =
+        DEV_BUILD_SCRIPT_PATH_RE.test(hit.path) &&
+        Boolean(reach?.entryKind) &&
+        !/HTTP|Socket|URL|DOM/i.test(reach.entryKind);
+      const hasExternalEntry =
+        (!isDevBuildCliOnly && Boolean(reach?.entryKind)) ||
+        REACHABLE_STATIC_CATEGORIES.has(hit.category);
       if (hasExternalEntry) {
         const remediation = reach?.hops > 0 && reach.via?.length
           ? `Validate or parameterize untrusted input (${reach.entryKind} via ${reach.via.join(' → ')}) before reaching this sink.`
@@ -396,7 +425,9 @@ async function runAudit({
           code: 'unverified-sink',
           path: hit.path,
           line: hit.line,
-          message: `Unverified ${hit.cwe || hit.category} sink "${hit.title}" at ${hit.path}:${hit.line} — no HTTP/URL/CLI ingress detected in file; verify manually.`
+          message: isDevBuildCliOnly
+            ? `Unverified ${hit.cwe || hit.category} sink "${hit.title}" in build/tooling CLI script ${hit.path}:${hit.line} — confirm no untrusted input reaches this sink.`
+            : `Unverified ${hit.cwe || hit.category} sink "${hit.title}" at ${hit.path}:${hit.line} — no HTTP/URL/CLI ingress detected in file; verify manually.`
         });
       }
     }
@@ -523,16 +554,84 @@ async function runAudit({
     }
   }
 
-  const allFindings = normalizeFindingsList(rawFindings, absRoot);
+  const changedPaths = diffFiles.length ? diffFiles.map(file => file.path) : candidates.map(file => file.relPath);
+  return { scannedPaths, changedPaths, rawFindings, cantTellReasons, dnaFlags, dependencySummary, scannerRuns };
+}
+
+async function runAudit({
+  root = process.cwd(),
+  mode = 'diff',
+  staged = false,
+  baseRef = '',
+  headRef = '',
+  snapshots,
+  files = null,
+  failOn = 'high',
+  queryOsv = true,
+  scanners = [],
+  semgrepReplay,
+  scopeConfig = null,
+  baselinePath = '',
+  useBaseline = true,
+  signal = new AbortController().signal
+} = {}) {
+  const startedAt = Date.now();
+  const absRoot = await fs.realpath(path.resolve(root));
+  const scope = scopeConfig || await loadScopeConfig(absRoot);
+  const scannedPaths = new Set();
+  const changedPaths = new Set();
+  const scannedCommits = new Set();
+  const rawFindings = [];
+  const cantTellReasons = [];
+  const dnaFlags = [];
+  const scannerRuns = [];
+  const dependencies = [];
+  for await (const snapshot of snapshots || [{ root: absRoot, baseRef, headRef }]) {
+    const scan = await inspectWorkspace({ ...snapshot, mode, staged, files, queryOsv, scanners, scope, signal });
+    if (snapshot.commitSha) scannedCommits.add(snapshot.commitSha);
+    for (const file of scan.scannedPaths) scannedPaths.add(file);
+    for (const file of scan.changedPaths) changedPaths.add(file);
+    for (const finding of scan.rawFindings) {
+      if (snapshot.commitSha) finding.commitSha = snapshot.commitSha;
+      rawFindings.push(finding);
+    }
+    for (const reason of scan.cantTellReasons) {
+      if (snapshot.commitSha) reason.commitSha = snapshot.commitSha;
+      cantTellReasons.push(reason);
+    }
+    dnaFlags.push(...scan.dnaFlags);
+    scannerRuns.push(...scan.scannerRuns);
+    if (scan.dependencySummary) dependencies.push(scan.dependencySummary);
+  }
+  const dependencySummary = dependencies.length ? {
+    manifests: [...new Set(dependencies.flatMap(d => d.manifests))],
+    totalPackages: dependencies.reduce((sum, d) => sum + d.totalPackages, 0),
+    osvStatus: [...new Set(dependencies.map(d => d.osvStatus))].join(', '),
+    vulnerabilityCount: dependencies.reduce((sum, d) => sum + d.vulnerabilityCount, 0)
+  } : null;
+  const replay = semgrepReplay && await runSemgrepReplay({ ...semgrepReplay, root: absRoot, signal });
+  if (replay?.status === 'regression') {
+    const location = replay.changedConfigs.length === 1 ? replay.changedConfigs[0] : replay.config;
+    rawFindings.push({
+      ruleId: 'MARLOWE-SEMGREP-REPLAY', category: 'config', severity: 'high',
+      title: `Semgrep lost coverage for ${replay.rule} in ${replay.target}`,
+      location: replay.changedLine ? `${location}:${replay.changedLine}` : location,
+      evidence: `Base ${replay.base.commit} matched. PR ${replay.head.commit}: ${replay.head.outcome}.`,
+      remediation: 'Review the changed Semgrep rules and ignore paths, then rerun the fixture.'
+    });
+  } else if (replay?.status === 'inconclusive') {
+    cantTellReasons.push({ code: 'semgrep-replay-inconclusive', path: semgrepReplay.manifest, line: null, message: replay.reason });
+  }
+  const allFindings = normalizeFindingsList(rawFindings);
   const baseline = useBaseline ? await loadBaseline(absRoot, baselinePath) : null;
   const { activeFindings: findings, baselinedFindings } = applyBaseline(allFindings, baseline);
 
   // If an unverified-sink finding was explicitly baselined, remove its matching unverified-sink notice
   // while never silencing secrets, regressions, untriaged binaries, or new unverified sinks.
-  const baselinedLocs = new Set(baselinedFindings.map(f => f.location.toLowerCase()));
+  const baselinedLocs = new Set(baselinedFindings.map(f => `${f.commitSha || ''}|${f.location.toLowerCase()}`));
   const filteredCantTell = cantTellReasons.filter(r => {
     if (r.code !== 'unverified-sink') return true;
-    const key = `${String(r.path || '').replace(/^\.\//, '')}:${r.line || ''}`.toLowerCase();
+    const key = `${r.commitSha || ''}|${String(r.path || '').replace(/^\.\//, '')}:${r.line || ''}`.toLowerCase();
     return !baselinedLocs.has(key);
   });
 
@@ -557,8 +656,9 @@ async function runAudit({
     mode,
     root: absRoot,
     failOn,
-    scannedFiles,
-    changedFiles: diffFiles.length || candidates.length,
+    scannedFiles: scannedPaths.size,
+    ...(snapshots ? { scannedCommits: scannedCommits.size } : {}),
+    changedFiles: changedPaths.size,
     findings,
     failingFindings,
     baselinedFindings,
@@ -568,6 +668,7 @@ async function runAudit({
     dnaFlags,
     dependencySummary,
     scannerRuns,
+    ...(replay ? { semgrepReplay: replay } : {}),
     sarif: toSarifReport({ workspace: absRoot, findings }),
     markdownReport: toMarkdownReport({ workspace: absRoot, scope, findings }),
     durationMs: Date.now() - startedAt

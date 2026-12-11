@@ -12,7 +12,7 @@ inputs:
     required: false
     default: 'diff'
   base-ref:
-    description: 'Git base ref for diff mode (defaults automatically to origin/$GITHUB_BASE_REF on PRs).'
+    description: 'Git commit to use as the comparison base. PRs default to the target branch. Pushes scan each newly reachable commit since the previous tip and require its history locally.'
     required: false
     default: ''
   fail-on:
@@ -31,6 +31,10 @@ inputs:
     description: 'Optional local CLIs to invoke alongside built-in engines: "none", "auto", or comma-separated list (e.g. "gitleaks,semgrep").'
     required: false
     default: 'none'
+  semgrep-replay:
+    description: 'On pull requests, replay the fixture defined by this base-committed JSON manifest against the base and PR head Semgrep configs. Requires a local Semgrep CLI.'
+    required: false
+    default: ''
   sarif-file:
     description: 'Output file path for SARIF v2.1.0 results (empty string disables file write).'
     required: false
@@ -50,7 +54,7 @@ inputs:
 
 outputs:
   verdict:
-    description: 'Result verdict: holds, fails, or cant-tell.'
+    description: 'Result verdict: holds, fails, or cant-tell. A deleted push ref is skipped.'
   findings-count:
     description: 'Total active findings count.'
   baselined-count:

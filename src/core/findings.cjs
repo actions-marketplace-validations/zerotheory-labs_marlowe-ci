@@ -36,6 +36,7 @@ function normalizeFinding(input, context = {}) {
   const cwe = cweRaw && !/^CWE-\d{1,5}$/.test(cweRaw) ? (/^\d{1,5}$/.test(cweRaw) ? `CWE-${cweRaw}` : '') : cweRaw;
   const mitreRaw = cleanField(input.mitre, 32).toUpperCase();
   const mitre = mitreRaw && /^T\d{4}(?:\.\d{3})?$/.test(mitreRaw) ? mitreRaw : '';
+  const ruleId = cleanField(input.ruleId, 64).toUpperCase();
   let cvss = null;
   if (input.cvss !== undefined && input.cvss !== null && input.cvss !== '') {
     const parsed = Number(input.cvss);
@@ -51,6 +52,7 @@ function normalizeFinding(input, context = {}) {
     severity,
     status,
     category,
+    ruleId,
     cwe,
     mitre,
     cvss,
@@ -199,6 +201,7 @@ function toMarkdownReport({ workspace, scope = {}, findings = [], appVersion = D
       '',
       `- **Metadata:** ${tags}`,
       `- **Location:** \`${f.location}\``,
+      ...(f.commitSha ? [`- **Commit:** \`${f.commitSha}\``] : []),
       ''
     );
     if (f.evidence) lines.push('**Evidence:**', '```text', f.evidence, '```', '');
@@ -212,7 +215,7 @@ function toSarifReport({ workspace, findings = [], appVersion = DEFAULT_APP_VERS
   const active = findings.filter(f => f.status !== 'false-positive' && f.status !== 'mitigated');
   const rulesMap = new Map();
   const results = active.map(f => {
-    const ruleId = f.cwe || `MARLOWE-${f.category.toUpperCase()}-${createHash('sha1').update(f.title).digest('hex').slice(0, 6).toUpperCase()}`;
+    const ruleId = f.ruleId || f.cwe || `MARLOWE-${f.category.toUpperCase()}-${createHash('sha256').update(f.title).digest('hex').slice(0, 6).toUpperCase()}`;
     if (!rulesMap.has(ruleId)) {
       rulesMap.set(ruleId, {
         id: ruleId,
@@ -229,7 +232,12 @@ function toSarifReport({ workspace, findings = [], appVersion = DEFAULT_APP_VERS
     return {
       ruleId,
       level: SARIF_LEVEL[f.severity] || 'warning',
-      message: { text: [f.title, f.evidence ? `Evidence: ${f.evidence}` : '', f.remediation ? `Remediation: ${f.remediation}` : ''].filter(Boolean).join('\n\n') },
+      message: { text: [
+        f.title,
+        f.commitSha ? `Commit: ${f.commitSha}` : '',
+        f.evidence ? `Evidence: ${f.evidence}` : '',
+        f.remediation ? `Remediation: ${f.remediation}` : ''
+      ].filter(Boolean).join('\n\n') },
       locations: [{
         physicalLocation: {
           artifactLocation: { uri: loc.uri },
@@ -241,6 +249,7 @@ function toSarifReport({ workspace, findings = [], appVersion = DEFAULT_APP_VERS
         severity: f.severity,
         status: f.status,
         category: f.category,
+        ...(f.commitSha ? { commitSha: f.commitSha } : {}),
         ...(f.mitre ? { mitreAttack: f.mitre } : {}),
         recordedAt: f.updatedAt
       }

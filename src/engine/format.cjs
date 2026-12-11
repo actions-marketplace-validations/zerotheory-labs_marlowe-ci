@@ -18,16 +18,40 @@ const VERDICT_META = {
   }
 };
 
+function replayLines(replay, repoUrl = '') {
+  if (!replay) return [];
+  const lines = [`Semgrep replay (${replay.status})${replay.rule ? ` · ${replay.rule} in ${replay.target}` : ''}`];
+  for (const [label, side] of [['Base', replay.base], ['PR', replay.head]]) {
+    if (!side.commit) continue;
+    const ref = repoUrl ? `[${side.commit}](${repoUrl}/commit/${side.commit})` : side.commit;
+    lines.push(`- ${label} ${ref} — ${side.outcome || 'unavailable'}`);
+  }
+  if (replay.changedConfigs.length) {
+    let changed = replay.changedConfigs.join(', ');
+    if (replay.changedLine) {
+      const encoded = changed.split('/').map(encodeURIComponent).join('/');
+      changed = repoUrl
+        ? `[${changed}:${replay.changedLine}](${repoUrl}/blob/${replay.head.commit}/${encoded}#L${replay.changedLine})`
+        : `${changed}:${replay.changedLine}`;
+    }
+    lines.push(`- Changed configuration: ${changed}`);
+  }
+  return [...lines, ''];
+}
+
 function formatTerminalReport(result) {
   const meta = VERDICT_META[result.verdict] || VERDICT_META['cant-tell'];
+  const commits = result.scannedCommits;
+  const commitScope = commits === undefined ? '' : ` across ${commits} commit${commits === 1 ? '' : 's'}`;
   const lines = [
     ``,
     `Zero Theory Labs · Marlowe CI / Guard v${PKG_VERSION}`,
-    `Verdict: ${meta.badge} (${result.mode} mode · ${result.scannedFiles} file(s) inspected in ${result.durationMs}ms)`,
+    `Verdict: ${meta.badge} (${result.mode} mode · ${result.scannedFiles} file(s) inspected${commitScope} in ${result.durationMs}ms)`,
     `${meta.summary}`,
     ``
   ];
 
+  lines.push(...replayLines(result.semgrepReplay));
   if (result.baselinedCount > 0) {
     lines.push(`Baselined (acknowledged non-secret findings): ${result.baselinedCount}${result.baselinePath ? ` (${result.baselinePath})` : ''}`, '');
   }
@@ -36,7 +60,8 @@ function formatTerminalReport(result) {
     lines.push(`Findings (${result.findings.length} total, ${result.failingFindings.length} failing >= ${result.failOn}):`);
     for (const f of result.findings.slice(0, 25)) {
       const tag = f.reachability === 'unverified' ? 'UNVERIFIED' : f.severity.toUpperCase();
-      lines.push(`  - [${tag}] ${f.title} (${f.location})${f.cwe ? ` [${f.cwe}]` : ''}`);
+      const idTag = f.ruleId && f.cwe ? ` [${f.ruleId} · ${f.cwe}]` : (f.ruleId || f.cwe ? ` [${f.ruleId || f.cwe}]` : '');
+      lines.push(`  - [${tag}] ${f.title} (${f.location}${f.commitSha ? ` @ ${f.commitSha}` : ''})${idTag}`);
       if (f.evidence) lines.push(`    Evidence: ${f.evidence}`);
     }
     lines.push('');
@@ -45,7 +70,7 @@ function formatTerminalReport(result) {
   if (result.cantTellReasons.length) {
     lines.push(`Can't Tell Reasons (${result.cantTellReasons.length}):`);
     for (const r of result.cantTellReasons.slice(0, 15)) {
-      lines.push(`  - [${r.code}] ${r.message}`);
+      lines.push(`  - [${r.code}] ${r.message}${r.commitSha ? ` (commit ${r.commitSha})` : ''}`);
     }
     lines.push('');
   }
@@ -75,9 +100,13 @@ function formatMarkdownSummary(result) {
     `> ${meta.summary}`,
     ``,
     `- **Mode:** \`${result.mode}\` · **Files inspected:** \`${result.scannedFiles}\` · **Threshold:** \`${result.failOn}\` · **Duration:** \`${result.durationMs}ms\`${result.baselinedCount > 0 ? ` · **Baselined:** \`${result.baselinedCount}\`` : ''}`,
+    ...(result.scannedCommits === undefined ? [] : [`- **Commits inspected:** \`${result.scannedCommits}\``]),
     ''
   ];
 
+  const repoUrl = process.env.GITHUB_REPOSITORY
+    ? `${process.env.GITHUB_SERVER_URL || 'https://github.com'}/${process.env.GITHUB_REPOSITORY}` : '';
+  lines.push(...replayLines(result.semgrepReplay, repoUrl));
   if (result.findings.length) {
     lines.push(
       `### Findings (${result.findings.length})`,
@@ -86,8 +115,9 @@ function formatMarkdownSummary(result) {
       `| :--- | :--- | :--- | :--- | :--- |`
     );
     for (const f of result.findings.slice(0, 40)) {
+      const idCell = f.ruleId && f.cwe ? `${f.ruleId} (${f.cwe})` : (f.ruleId || f.cwe || '—');
       lines.push(
-        `| **${f.severity.toUpperCase()}** | \`${f.reachability || 'reachable'}\` | ${escapeMd(f.title)} | \`${escapeMd(f.location)}\` | ${f.cwe || '—'} |`
+        `| **${f.severity.toUpperCase()}** | \`${f.reachability || 'reachable'}\` | ${escapeMd(f.title)} | \`${escapeMd(f.location)}\`${f.commitSha ? ` @ \`${f.commitSha}\`` : ''} | ${escapeMd(idCell)} |`
       );
     }
     lines.push('');
@@ -98,7 +128,7 @@ function formatMarkdownSummary(result) {
   if (result.cantTellReasons.length) {
     lines.push(`### Can't Tell Items (${result.cantTellReasons.length})`, '');
     for (const r of result.cantTellReasons.slice(0, 20)) {
-      lines.push(`- \`${r.code}\` — ${r.message}`);
+      lines.push(`- \`${r.code}\` — ${r.message}${r.commitSha ? ` (commit \`${r.commitSha}\`)` : ''}`);
     }
     lines.push('');
   }

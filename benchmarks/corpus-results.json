@@ -1,0 +1,2156 @@
+{
+  "generatedAt": "2026-11-27T16:24:27.110Z",
+  "nodeVersion": "v26.12.0",
+  "platform": "darwin-arm64",
+  "summary": {
+    "totalRepos": 18,
+    "productionReposCount": 15,
+    "vulnerableReposCount": 3,
+    "totalPrDiffs": 225,
+    "prHoldsCount": 197,
+    "prCantTellCount": 28,
+    "prFailsCount": 0,
+    "prFalseFailRatePct": 0,
+    "prP50Ms": 12.88,
+    "prP95Ms": 24.36,
+    "calibration": {
+      "reposCount": 9,
+      "totalPrDiffs": 135,
+      "prHoldsCount": 129,
+      "prCantTellCount": 6,
+      "prFailsCount": 0,
+      "prFalseFailRatePct": 0,
+      "fullRepoFailsRepos": 1,
+      "prP50Ms": 13.2,
+      "prP95Ms": 25.82
+    },
+    "blindHeldOut": {
+      "reposCount": 6,
+      "totalPrDiffs": 90,
+      "prHoldsCount": 68,
+      "prCantTellCount": 22,
+      "prFailsCount": 0,
+      "prFalseFailRatePct": 0,
+      "fullRepoFailsRepos": 0,
+      "prP50Ms": 12.42,
+      "prP95Ms": 22.7
+    },
+    "vulnerableTotalFailing": 86,
+    "vulnerableReposCaught": 3,
+    "vulnerableCweBreakdown": {
+      "CWE-94": 10,
+      "CWE-502": 9,
+      "CWE-798": 36,
+      "CWE-200": 9,
+      "CWE-89": 13,
+      "CWE-116": 6,
+      "CWE-522": 3
+    },
+    "cveReplaysCount": 4,
+    "cveDetectedPrePatch": 1,
+    "cveFailsPrePatch": 0
+  },
+  "repos": [
+    {
+      "slug": "axios",
+      "repo": "axios/axios",
+      "ecosystem": "JS",
+      "commitSha": "71c87d5",
+      "cohort": "blind-held-out",
+      "role": "blind-held-out",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 514,
+      "durationMs": 105.38,
+      "totalFindings": 16,
+      "failingFindings": 0,
+      "cantTellCount": 17,
+      "ruleBreakdown": {
+        "CWE-79": 16
+      },
+      "cantTellBreakdown": {
+        "ARTEX-EDGE-001": 1,
+        "unverified-sink": 16
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/abort-controller/index.html:64",
+          "evidence": "singleStatus.innerHTML = '<span class=\"text-success\">' + response.data.message + '</span>';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/abort-controller/index.html:68",
+          "evidence": "singleStatus.innerHTML = '<span class=\"text-warning\">Request canceled: ' + err.message + '</span>';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/abort-controller/index.html:70",
+          "evidence": "singleStatus.innerHTML = '<span class=\"text-danger\">Error: ' + err.message + '</span>';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/abort-controller/index.html:115",
+          "evidence": "searchStatus.innerHTML = '<span class=\"text-success\">Result for \"' + query + '\": ' + response.data.message + '</span>';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/abort-controller/index.html:122",
+          "evidence": "searchStatus.innerHTML = '<span class=\"text-danger\">Error: ' + err.message + '</span>';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/all/index.html:32",
+          "evidence": "document.getElementById('username').innerHTML = user.data.name;"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/all/index.html:33",
+          "evidence": "document.getElementById('orgs').innerHTML = orgs.data.map(function (org) {"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/amd/index.html:34",
+          "evidence": "document.getElementById('username').innerHTML = user.data.name;"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/get/index.html:17",
+          "evidence": "document.getElementById('people').innerHTML = response.data.map(function (person) {"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/get/index.html:31",
+          "evidence": "document.getElementById('people').innerHTML = '<li class=\"text-danger\">' + err.message + '</li>';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/post/index.html:32",
+          "evidence": "output.innerHTML = res.data;"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/post/index.html:36",
+          "evidence": "output.innerHTML = err.message;"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/transform-response/index.html:40",
+          "evidence": "document.getElementById('username').innerHTML = res.data.name;"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/transform-response/index.html:41",
+          "evidence": "document.getElementById('created').innerHTML = formatDate(res.data.created_at);"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "examples/transform-response/index.html:42",
+          "evidence": "document.getElementById('updated').innerHTML = formatDate(res.data.updated_at);"
+        }
+      ],
+      "sampleCantTell": [
+        {
+          "code": "ARTEX-EDGE-001",
+          "path": "webpack.config.js",
+          "line": 16,
+          "message": "Source map generation enabled in \"webpack.config.js:16\" without a production/dev guard; confirm .map files are blocked in production."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/abort-controller/index.html",
+          "line": 64,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/abort-controller/index.html:64 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/abort-controller/index.html",
+          "line": 68,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/abort-controller/index.html:68 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/abort-controller/index.html",
+          "line": 70,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/abort-controller/index.html:70 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/abort-controller/index.html",
+          "line": 115,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/abort-controller/index.html:115 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/abort-controller/index.html",
+          "line": 122,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/abort-controller/index.html:122 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/all/index.html",
+          "line": 32,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/all/index.html:32 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/all/index.html",
+          "line": 33,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/all/index.html:33 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/amd/index.html",
+          "line": 34,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/amd/index.html:34 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/get/index.html",
+          "line": 17,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/get/index.html:17 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/get/index.html",
+          "line": 31,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/get/index.html:31 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/post/index.html",
+          "line": 32,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/post/index.html:32 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/post/index.html",
+          "line": 36,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/post/index.html:36 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/transform-response/index.html",
+          "line": 40,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/transform-response/index.html:40 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "examples/transform-response/index.html",
+          "line": 41,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at examples/transform-response/index.html:41 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 12,
+        "cantTellCount": 3,
+        "failsCount": 0,
+        "p50Ms": 13.71,
+        "p95Ms": 16.37,
+        "nonHoldsSamples": [
+          {
+            "sha": "adad57f",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.02,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/release-branch.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/release-branch.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "02e99e0",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.44,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/release-branch.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/release-branch.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "5ae5976",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.93,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/zizmor.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/zizmor.yml)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "trpc",
+      "repo": "trpc/trpc",
+      "ecosystem": "TS",
+      "commitSha": "105754b",
+      "cohort": "blind-held-out",
+      "role": "blind-held-out",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 2052,
+      "durationMs": 393.74,
+      "totalFindings": 3,
+      "failingFindings": 0,
+      "cantTellCount": 2,
+      "ruleBreakdown": {
+        "CWE-78": 1,
+        "CWE-79": 2
+      },
+      "cantTellBreakdown": {
+        "unverified-sink": 2
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-78",
+          "severity": "high",
+          "cwe": "CWE-78",
+          "category": "appsec",
+          "title": "Potential OS Command Injection sink (Unverified Reachability)",
+          "location": "scripts/preview-urls.ts:19",
+          "evidence": "execSync('git branch --show-current', { encoding: 'utf8' }).trim();"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "www/src/twoslash-hovers.ts:107",
+          "evidence": "popup.innerHTML = popups[Number(index)] ?? '';"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink",
+          "location": "www/src/components/doc-body.tsx:233",
+          "evidence": "dangerouslySetInnerHTML={{ __html: part }}"
+        }
+      ],
+      "sampleCantTell": [
+        {
+          "code": "unverified-sink",
+          "path": "scripts/preview-urls.ts",
+          "line": 19,
+          "message": "Unverified CWE-78 sink \"Potential OS Command Injection sink\" in build/tooling CLI script scripts/preview-urls.ts:19 — confirm no untrusted input reaches this sink."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "www/src/twoslash-hovers.ts",
+          "line": 107,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at www/src/twoslash-hovers.ts:107 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 15,
+        "cantTellCount": 0,
+        "failsCount": 0,
+        "p50Ms": 12.79,
+        "p95Ms": 20.47,
+        "nonHoldsSamples": []
+      }
+    },
+    {
+      "slug": "click",
+      "repo": "pallets/click",
+      "ecosystem": "Python",
+      "commitSha": "08b803c",
+      "cohort": "blind-held-out",
+      "role": "blind-held-out",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 177,
+      "durationMs": 53.6,
+      "totalFindings": 1,
+      "failingFindings": 0,
+      "cantTellCount": 1,
+      "ruleBreakdown": {
+        "CWE-94": 1
+      },
+      "cantTellBreakdown": {
+        "unverified-sink": 1
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm) (Unverified Reachability)",
+          "location": "examples/completion/README:26",
+          "evidence": "eval (env _COMPLETION_COMPLETE=fish_source completion)"
+        }
+      ],
+      "sampleCantTell": [
+        {
+          "code": "unverified-sink",
+          "path": "examples/completion/README",
+          "line": 26,
+          "message": "Unverified CWE-94 sink \"Dynamic code evaluation (eval / Function / vm)\" at examples/completion/README:26 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 13,
+        "cantTellCount": 2,
+        "failsCount": 0,
+        "p50Ms": 12.81,
+        "p95Ms": 31.83,
+        "nonHoldsSamples": [
+          {
+            "sha": "40134e1",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.91,
+            "changedFiles": 3,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/nightly.yaml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/nightly.yaml, .github/workflows/tests.yaml)."
+              }
+            ]
+          },
+          {
+            "sha": "9048ab0",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 10.77,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/publish.yaml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/publish.yaml)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "requests",
+      "repo": "psf/requests",
+      "ecosystem": "Python",
+      "commitSha": "3c7baaa",
+      "cohort": "blind-held-out",
+      "role": "blind-held-out",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 114,
+      "durationMs": 28.29,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 9,
+        "cantTellCount": 6,
+        "failsCount": 0,
+        "p50Ms": 11.38,
+        "p95Ms": 11.98,
+        "nonHoldsSamples": [
+          {
+            "sha": "3c7baaa",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.36,
+            "changedFiles": 2,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/codeql-analysis.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/codeql-analysis.yml, .github/workflows/zizmor.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "611c616",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.47,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/codeql-analysis.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/codeql-analysis.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "5460f46",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 10.77,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/lock-issues.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/lock-issues.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "414f051",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.98,
+            "changedFiles": 5,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/lint.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/lint.yml, .github/workflows/publish.yml, .github/workflows/run-tests.yml (+2 more))."
+              }
+            ]
+          },
+          {
+            "sha": "69f8484",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.62,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/codeql-analysis.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/codeql-analysis.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "4c800e9",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.81,
+            "changedFiles": 4,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/lint.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/lint.yml, .github/workflows/publish.yml, .github/workflows/run-tests.yml (+1 more))."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fiber",
+      "repo": "gofiber/fiber",
+      "ecosystem": "Go",
+      "commitSha": "0d4d872",
+      "cohort": "blind-held-out",
+      "role": "blind-held-out",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 575,
+      "durationMs": 216.92,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 9,
+        "cantTellCount": 6,
+        "failsCount": 0,
+        "p50Ms": 12.79,
+        "p95Ms": 25.08,
+        "nonHoldsSamples": [
+          {
+            "sha": "517ed9a",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 25.08,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": "middleware/static/static.go",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (middleware/static/static.go)."
+              }
+            ]
+          },
+          {
+            "sha": "b188501",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 12.04,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": "docs/middleware/cache.md",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (docs/middleware/cache.md)."
+              }
+            ]
+          },
+          {
+            "sha": "6c20160",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 12.11,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": "middleware/static/static.go",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (middleware/static/static.go)."
+              }
+            ]
+          },
+          {
+            "sha": "b6a55bf",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 22.7,
+            "changedFiles": 11,
+            "failingCount": 0,
+            "cantTellCount": 3,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "guardrail-suppression-added",
+                "path": "binder/mapping.go",
+                "line": 477,
+                "message": "Security suppression comment added at binder/mapping.go:477 (return err //nolint:wrapcheck // a wrap adds no context and costs a formatted message per failed bind); verify justification manually."
+              },
+              {
+                "code": "guardrail-suppression-added",
+                "path": "binder/mapping.go",
+                "line": 1119,
+                "message": "Security suppression comment added at binder/mapping.go:1119 (func (d *bindData) bindAll(aliasTag string, out any, key string, values []string, enableSplitting, supportBracketNotatio); verify justification manually."
+              },
+              {
+                "code": "guardrail-suppression-added",
+                "path": "binder/mapping.go",
+                "line": 1133,
+                "message": "Security suppression comment added at binder/mapping.go:1133 (func (d *bindData) bindValues(aliasTag string, out any, key string, values []string, enableSplitting bool) error { //nol); verify justification manually."
+              }
+            ]
+          },
+          {
+            "sha": "e9b0f49",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.72,
+            "changedFiles": 2,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "guardrail-suppression-added",
+                "path": "internal/sizedstream/sizedstream.go",
+                "line": 157,
+                "message": "Security suppression comment added at internal/sizedstream/sizedstream.go:157 (return b, err //nolint:wrapcheck // the stream's own error, as ReadFrom returns it); verify justification manually."
+              }
+            ]
+          },
+          {
+            "sha": "ca664fc",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.34,
+            "changedFiles": 2,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "guardrail-suppression-added",
+                "path": "internal/sizedstream/sizedstream.go",
+                "line": 153,
+                "message": "Security suppression comment added at internal/sizedstream/sizedstream.go:153 (return b, err //nolint:wrapcheck // the stream's own error, as ReadFrom returns it); verify justification manually."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "axum",
+      "repo": "tokio-rs/axum",
+      "ecosystem": "Rust",
+      "commitSha": "14122ea",
+      "cohort": "blind-held-out",
+      "role": "blind-held-out",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 490,
+      "durationMs": 107.98,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 10,
+        "cantTellCount": 5,
+        "failsCount": 0,
+        "p50Ms": 12.42,
+        "p95Ms": 15.39,
+        "nonHoldsSamples": [
+          {
+            "sha": "36d38c4",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.61,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/CI.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/CI.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "2449f16",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 15.39,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/release-plz.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/release-plz.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "3ebdbe6",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 13.82,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": "axum/src/middleware/from_fn.rs",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (axum/src/middleware/from_fn.rs)."
+              }
+            ]
+          },
+          {
+            "sha": "edf56ea",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.13,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/CI.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/CI.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "d5fc68d",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 10.96,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/release-plz.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/release-plz.yml)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "express",
+      "repo": "expressjs/express",
+      "ecosystem": "JS",
+      "commitSha": "43fca52",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 215,
+      "durationMs": 39.15,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 13,
+        "cantTellCount": 2,
+        "failsCount": 0,
+        "p50Ms": 12.74,
+        "p95Ms": 19.32,
+        "nonHoldsSamples": [
+          {
+            "sha": "6389ae5",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 18.29,
+            "changedFiles": 5,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/ci.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/ci.yml, .github/workflows/codeql.yml, .github/workflows/legacy.yml (+2 more))."
+              }
+            ]
+          },
+          {
+            "sha": "2717ae3",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 12.66,
+            "changedFiles": 2,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/codeql.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/codeql.yml, .github/workflows/scorecard.yml)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "fastify",
+      "repo": "fastify/fastify",
+      "ecosystem": "JS",
+      "commitSha": "a94dc37",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 397,
+      "durationMs": 89.87,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 14,
+        "cantTellCount": 1,
+        "failsCount": 0,
+        "p50Ms": 13.2,
+        "p95Ms": 25.82,
+        "nonHoldsSamples": [
+          {
+            "sha": "4679723",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.66,
+            "changedFiles": 1,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": "SECURITY.md",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (SECURITY.md)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "hono",
+      "repo": "honojs/hono",
+      "ecosystem": "TS",
+      "commitSha": "717dc17",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 581,
+      "durationMs": 166.29,
+      "totalFindings": 3,
+      "failingFindings": 0,
+      "cantTellCount": 3,
+      "ruleBreakdown": {
+        "CWE-78": 2,
+        "CWE-79": 1
+      },
+      "cantTellBreakdown": {
+        "unverified-sink": 3
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-78",
+          "severity": "high",
+          "cwe": "CWE-78",
+          "category": "appsec",
+          "title": "Potential OS Command Injection sink (Unverified Reachability)",
+          "location": "build/release-adapter.ts:22",
+          "evidence": "const run = (cmd: string, cwd = '.') => execSync(cmd, { cwd, stdio: 'inherit' })"
+        },
+        {
+          "ruleId": "CWE-78",
+          "severity": "high",
+          "cwe": "CWE-78",
+          "category": "appsec",
+          "title": "Potential OS Command Injection sink (Unverified Reachability)",
+          "location": "build/release-adapter.ts:24",
+          "evidence": "execSync(cmd, { stdio: ['ignore', 'pipe', 'ignore'] })"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "src/jsx/dom/render.ts:188",
+          "evidence": "container.innerHTML = value.__html"
+        }
+      ],
+      "sampleCantTell": [
+        {
+          "code": "unverified-sink",
+          "path": "build/release-adapter.ts",
+          "line": 22,
+          "message": "Unverified CWE-78 sink \"Potential OS Command Injection sink\" in build/tooling CLI script build/release-adapter.ts:22 — confirm no untrusted input reaches this sink."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "build/release-adapter.ts",
+          "line": 24,
+          "message": "Unverified CWE-78 sink \"Potential OS Command Injection sink\" in build/tooling CLI script build/release-adapter.ts:24 — confirm no untrusted input reaches this sink."
+        },
+        {
+          "code": "unverified-sink",
+          "path": "src/jsx/dom/render.ts",
+          "line": 188,
+          "message": "Unverified CWE-79 sink \"Unescaped HTML / DOM sink\" at src/jsx/dom/render.ts:188 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 15,
+        "cantTellCount": 0,
+        "failsCount": 0,
+        "p50Ms": 12.18,
+        "p95Ms": 13.5,
+        "nonHoldsSamples": []
+      }
+    },
+    {
+      "slug": "koa",
+      "repo": "koajs/koa",
+      "ecosystem": "JS",
+      "commitSha": "98a19bc",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 124,
+      "durationMs": 25.95,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 15,
+        "cantTellCount": 0,
+        "failsCount": 0,
+        "p50Ms": 12.45,
+        "p95Ms": 29.25,
+        "nonHoldsSamples": []
+      }
+    },
+    {
+      "slug": "zod",
+      "repo": "colinhacks/zod",
+      "ecosystem": "TS",
+      "commitSha": "d40c329",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 688,
+      "durationMs": 199.97,
+      "totalFindings": 1,
+      "failingFindings": 0,
+      "cantTellCount": 1,
+      "ruleBreakdown": {
+        "CWE-94": 1
+      },
+      "cantTellBreakdown": {
+        "unverified-sink": 1
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm) (Unverified Reachability)",
+          "location": "packages/bench/memory/dict-mode.ts:13",
+          "evidence": "const hasFast: (o: object) => boolean = eval(\"(o) => %HasFastProperties(o)\");"
+        }
+      ],
+      "sampleCantTell": [
+        {
+          "code": "unverified-sink",
+          "path": "packages/bench/memory/dict-mode.ts",
+          "line": 13,
+          "message": "Unverified CWE-94 sink \"Dynamic code evaluation (eval / Function / vm)\" at packages/bench/memory/dict-mode.ts:13 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 15,
+        "cantTellCount": 0,
+        "failsCount": 0,
+        "p50Ms": 15.83,
+        "p95Ms": 25.75,
+        "nonHoldsSamples": []
+      }
+    },
+    {
+      "slug": "flask",
+      "repo": "pallets/flask",
+      "ecosystem": "Python",
+      "commitSha": "49943b5",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 229,
+      "durationMs": 91.61,
+      "totalFindings": 1,
+      "failingFindings": 0,
+      "cantTellCount": 1,
+      "ruleBreakdown": {
+        "CWE-94": 1
+      },
+      "cantTellBreakdown": {
+        "unverified-sink": 1
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm) (Unverified Reachability)",
+          "location": "src/flask/cli.py:1022",
+          "evidence": "eval(compile(f.read(), startup, \"exec\"), ctx)"
+        }
+      ],
+      "sampleCantTell": [
+        {
+          "code": "unverified-sink",
+          "path": "src/flask/cli.py",
+          "line": 1022,
+          "message": "Unverified CWE-94 sink \"Dynamic code evaluation (eval / Function / vm)\" at src/flask/cli.py:1022 — no HTTP/URL/CLI ingress detected in file; verify manually."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 15,
+        "cantTellCount": 0,
+        "failsCount": 0,
+        "p50Ms": 13.35,
+        "p95Ms": 51.16,
+        "nonHoldsSamples": []
+      }
+    },
+    {
+      "slug": "fastapi",
+      "repo": "fastapi/fastapi",
+      "ecosystem": "Python",
+      "commitSha": "05e6df7",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "fails",
+      "verdictLabel": "FAILS",
+      "scannedFiles": 3078,
+      "durationMs": 452.92,
+      "totalFindings": 1,
+      "failingFindings": 1,
+      "cantTellCount": 0,
+      "ruleBreakdown": {
+        "CWE-522": 1
+      },
+      "cantTellBreakdown": {},
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-522",
+          "severity": "high",
+          "cwe": "CWE-522",
+          "category": "secrets",
+          "title": "Authorization Credential",
+          "location": "fastapi/security/http.py:42",
+          "evidence": "Authorization: Bearer dead…[REDACTED]…346"
+        }
+      ],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 15,
+        "cantTellCount": 0,
+        "failsCount": 0,
+        "p50Ms": 14.04,
+        "p95Ms": 24.12,
+        "nonHoldsSamples": []
+      }
+    },
+    {
+      "slug": "gin",
+      "repo": "gin-gonic/gin",
+      "ecosystem": "Go",
+      "commitSha": "0f09c3a",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "holds",
+      "verdictLabel": "HOLDS UP",
+      "scannedFiles": 128,
+      "durationMs": 30.26,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 0,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {},
+      "sampleFindings": [],
+      "sampleCantTell": [],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 13,
+        "cantTellCount": 2,
+        "failsCount": 0,
+        "p50Ms": 13.57,
+        "p95Ms": 15.96,
+        "nonHoldsSamples": [
+          {
+            "sha": "3329b63",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 11.72,
+            "changedFiles": 2,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/gin.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/gin.yml)."
+              }
+            ]
+          },
+          {
+            "sha": "bc141b4",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 13.3,
+            "changedFiles": 4,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": ".github/workflows/gin.yml",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (.github/workflows/gin.yml)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "shirudo",
+      "repo": "shirudo-dev/shirudo",
+      "ecosystem": "eBPF / C / Rust",
+      "commitSha": "cb8aeaa",
+      "cohort": "calibration",
+      "role": "calibration",
+      "verdict": "cant-tell",
+      "verdictLabel": "CAN'T TELL",
+      "scannedFiles": 1873,
+      "durationMs": 540.01,
+      "totalFindings": 0,
+      "failingFindings": 0,
+      "cantTellCount": 21,
+      "ruleBreakdown": {},
+      "cantTellBreakdown": {
+        "SHIRUDO-BEE-001": 2,
+        "SHIRUDO-BEE-002": 6,
+        "shirudo-upatch-missing-source": 2,
+        "shirudo-bpf-unbounded-hook": 6,
+        "shirudo-bpf-missing-license": 5
+      },
+      "sampleFindings": [],
+      "sampleCantTell": [
+        {
+          "code": "SHIRUDO-BEE-001",
+          "path": "upatches/app-sandbox/Beefile",
+          "line": 34,
+          "message": "Shirudo [upatches.tree] \"app-sandbox\" fixes CVE/runtime behavior without [upatches.tree.selector]; verify unintended nodes will not pull it."
+        },
+        {
+          "code": "SHIRUDO-BEE-002",
+          "path": "upatches/app-sandbox/Beefile",
+          "line": 16,
+          "message": "Unreviewed [[upatches.rodata]].generator command (python3) at upatches/app-sandbox/Beefile:16 runs via execvp during bpm build/update; review before operator signing."
+        },
+        {
+          "code": "SHIRUDO-BEE-002",
+          "path": "upatches/app-sandbox/Beefile",
+          "line": 16,
+          "message": "Unreviewed [[upatches.rodata]].update command (python3) at upatches/app-sandbox/Beefile:16 runs via execvp during bpm build/update; review before operator signing."
+        },
+        {
+          "code": "shirudo-upatch-missing-source",
+          "path": "upatches/java-base64/Beefile",
+          "line": 10,
+          "message": "Referenced upatch artifact \"java-base64.jar\" (upatches/java-base64/java-base64.jar) was not found inside workspace."
+        },
+        {
+          "code": "shirudo-upatch-missing-source",
+          "path": "upatches/java-sql-inj/Beefile",
+          "line": 10,
+          "message": "Referenced upatch artifact \"java-sql-inj.jar\" (upatches/java-sql-inj/java-sql-inj.jar) was not found inside workspace."
+        },
+        {
+          "code": "shirudo-bpf-unbounded-hook",
+          "path": "upatches/kernel-cve/sources/cve-2025-71093-e1000-oob-e1000-tbi-should-accept/observability/cve-2025-71093-e1000-tbi-detector.bpf.c",
+          "line": 43,
+          "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2025-71093-e1000-oob-e1000-tbi-should-accept/observability/cve-2025-71093-e1000-tbi-detector.bpf.c\" (line 43) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+        },
+        {
+          "code": "shirudo-bpf-unbounded-hook",
+          "path": "upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-af-alg-block.bpf.c",
+          "line": 19,
+          "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-af-alg-block.bpf.c\" (line 19) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+        },
+        {
+          "code": "shirudo-bpf-unbounded-hook",
+          "path": "upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-alg-splice-block.bpf.c",
+          "line": 34,
+          "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-alg-splice-block.bpf.c\" (line 34) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+        },
+        {
+          "code": "shirudo-bpf-unbounded-hook",
+          "path": "upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/observability/cve-2026-31431-copyfail-detector.bpf.c",
+          "line": 65,
+          "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/observability/cve-2026-31431-copyfail-detector.bpf.c\" (line 65) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+        },
+        {
+          "code": "shirudo-bpf-unbounded-hook",
+          "path": "upatches/kernel-cve/sources/cve-2026-31675-net-sched-sch-netem-oob-access-packet-corruption/observability/cve-2026-31675-netem-detector.bpf.c",
+          "line": 45,
+          "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31675-net-sched-sch-netem-oob-access-packet-corruption/observability/cve-2026-31675-netem-detector.bpf.c\" (line 45) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+        },
+        {
+          "code": "shirudo-bpf-unbounded-hook",
+          "path": "upatches/kernel-cve/sources/cve-2026-63984-ipv6-rpl-hdrlen-overflow-ipv6-rpl-srh-decompress/observability/cve-2026-63984-rpl-detector.bpf.c",
+          "line": 36,
+          "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-63984-ipv6-rpl-hdrlen-overflow-ipv6-rpl-srh-decompress/observability/cve-2026-63984-rpl-detector.bpf.c\" (line 36) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+        },
+        {
+          "code": "SHIRUDO-BEE-001",
+          "path": "upatches/kernel-obs/Beefile",
+          "line": 22,
+          "message": "Shirudo [upatches.tree] \"kernel-obs\" fixes CVE/runtime behavior without [upatches.tree.selector]; verify unintended nodes will not pull it."
+        },
+        {
+          "code": "SHIRUDO-BEE-002",
+          "path": "upatches/kernel-obs/Beefile",
+          "line": 10,
+          "message": "Unreviewed [[upatches.rodata]].generator command (python3) at upatches/kernel-obs/Beefile:10 runs via execvp during bpm build/update; review before operator signing."
+        },
+        {
+          "code": "SHIRUDO-BEE-002",
+          "path": "upatches/kernel-obs/Beefile",
+          "line": 10,
+          "message": "Unreviewed [[upatches.rodata]].update command (python3) at upatches/kernel-obs/Beefile:10 runs via execvp during bpm build/update; review before operator signing."
+        },
+        {
+          "code": "SHIRUDO-BEE-002",
+          "path": "upatches/kernel-obs/Beefile",
+          "line": 16,
+          "message": "Unreviewed [[upatches.rodata]].generator command (python3) at upatches/kernel-obs/Beefile:16 runs via execvp during bpm build/update; review before operator signing."
+        }
+      ],
+      "prReplay": {
+        "commitsTested": 15,
+        "holdsCount": 14,
+        "cantTellCount": 1,
+        "failsCount": 0,
+        "p50Ms": 12.86,
+        "p95Ms": 16.48,
+        "nonHoldsSamples": [
+          {
+            "sha": "59aaf2b",
+            "verdict": "cant-tell",
+            "verdictLabel": "CAN'T TELL",
+            "durationMs": 14.64,
+            "changedFiles": 6,
+            "failingCount": 0,
+            "cantTellCount": 1,
+            "topFindings": [],
+            "topCantTell": [
+              {
+                "code": "sensitive-surface-untested",
+                "path": "Documentation/security/reporting.rst",
+                "line": null,
+                "message": "Security-sensitive surface modified without any test changes (Documentation/security/reporting.rst, SECURITY.md)."
+              }
+            ]
+          }
+        ]
+      },
+      "shirudoDirectAudit": {
+        "verdict": "cant-tell",
+        "inspectedCount": 24,
+        "findingsCount": 0,
+        "cantTellCount": 26,
+        "findings": [],
+        "cantTellReasons": [
+          {
+            "code": "SHIRUDO-BEE-001",
+            "path": "upatches/app-sandbox/Beefile",
+            "line": 34,
+            "message": "Shirudo [upatches.tree] \"app-sandbox\" fixes CVE/runtime behavior without [upatches.tree.selector]; verify unintended nodes will not pull it."
+          },
+          {
+            "code": "SHIRUDO-BEE-002",
+            "path": "upatches/app-sandbox/Beefile",
+            "line": 16,
+            "message": "Unreviewed [[upatches.rodata]].generator command (python3) at upatches/app-sandbox/Beefile:16 runs via execvp during bpm build/update; review before operator signing."
+          },
+          {
+            "code": "SHIRUDO-BEE-002",
+            "path": "upatches/app-sandbox/Beefile",
+            "line": 16,
+            "message": "Unreviewed [[upatches.rodata]].update command (python3) at upatches/app-sandbox/Beefile:16 runs via execvp during bpm build/update; review before operator signing."
+          },
+          {
+            "code": "shirudo-upatch-missing-source",
+            "path": "upatches/java-base64/Beefile",
+            "line": 10,
+            "message": "Referenced upatch artifact \"java-base64.jar\" (upatches/java-base64/java-base64.jar) was not found inside workspace."
+          },
+          {
+            "code": "shirudo-upatch-missing-source",
+            "path": "upatches/java-sql-inj/Beefile",
+            "line": 10,
+            "message": "Referenced upatch artifact \"java-sql-inj.jar\" (upatches/java-sql-inj/java-sql-inj.jar) was not found inside workspace."
+          },
+          {
+            "code": "shirudo-binary-artifact",
+            "path": "upatches/kernel-cve/cve-2025-71093-e1000-tbi-detector.bee",
+            "line": null,
+            "message": "Compiled Shirudo package \"upatches/kernel-cve/cve-2025-71093-e1000-tbi-detector.bee\" (SHA-256 f731acaaba282dc7…, entropy 5.23/8.00) has no sibling .bpf.c source for static review."
+          },
+          {
+            "code": "shirudo-binary-artifact",
+            "path": "upatches/kernel-cve/cve-2026-31431-af-alg-block.bee",
+            "line": null,
+            "message": "Compiled Shirudo package \"upatches/kernel-cve/cve-2026-31431-af-alg-block.bee\" (SHA-256 c99b02590495a5c0…, entropy 5.36/8.00) has no sibling .bpf.c source for static review."
+          },
+          {
+            "code": "shirudo-binary-artifact",
+            "path": "upatches/kernel-cve/cve-2026-31431-alg-splice-block.bee",
+            "line": null,
+            "message": "Compiled Shirudo package \"upatches/kernel-cve/cve-2026-31431-alg-splice-block.bee\" (SHA-256 4aa8d188d0ad1321…, entropy 5.32/8.00) has no sibling .bpf.c source for static review."
+          },
+          {
+            "code": "shirudo-binary-artifact",
+            "path": "upatches/kernel-cve/cve-2026-31675-netem-detector.bee",
+            "line": null,
+            "message": "Compiled Shirudo package \"upatches/kernel-cve/cve-2026-31675-netem-detector.bee\" (SHA-256 589c5cef274ac609…, entropy 5.28/8.00) has no sibling .bpf.c source for static review."
+          },
+          {
+            "code": "shirudo-binary-artifact",
+            "path": "upatches/kernel-cve/cve-2026-63984-rpl-detector.bee",
+            "line": null,
+            "message": "Compiled Shirudo package \"upatches/kernel-cve/cve-2026-63984-rpl-detector.bee\" (SHA-256 8843474194d29f7a…, entropy 5.27/8.00) has no sibling .bpf.c source for static review."
+          },
+          {
+            "code": "shirudo-bpf-unbounded-hook",
+            "path": "upatches/kernel-cve/sources/cve-2025-71093-e1000-oob-e1000-tbi-should-accept/observability/cve-2025-71093-e1000-tbi-detector.bpf.c",
+            "line": 43,
+            "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2025-71093-e1000-oob-e1000-tbi-should-accept/observability/cve-2025-71093-e1000-tbi-detector.bpf.c\" (line 43) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+          },
+          {
+            "code": "shirudo-bpf-unbounded-hook",
+            "path": "upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-af-alg-block.bpf.c",
+            "line": 19,
+            "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-af-alg-block.bpf.c\" (line 19) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+          },
+          {
+            "code": "shirudo-bpf-unbounded-hook",
+            "path": "upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-alg-splice-block.bpf.c",
+            "line": 34,
+            "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/mitigation/cve-2026-31431-alg-splice-block.bpf.c\" (line 34) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+          },
+          {
+            "code": "shirudo-bpf-unbounded-hook",
+            "path": "upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/observability/cve-2026-31431-copyfail-detector.bpf.c",
+            "line": 65,
+            "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31431-crypto-algif-aead-copy-fail/observability/cve-2026-31431-copyfail-detector.bpf.c\" (line 65) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+          },
+          {
+            "code": "shirudo-bpf-unbounded-hook",
+            "path": "upatches/kernel-cve/sources/cve-2026-31675-net-sched-sch-netem-oob-access-packet-corruption/observability/cve-2026-31675-netem-detector.bpf.c",
+            "line": 45,
+            "message": "Broad kernel hook in \"upatches/kernel-cve/sources/cve-2026-31675-net-sched-sch-netem-oob-access-packet-corruption/observability/cve-2026-31675-netem-detector.bpf.c\" (line 45) lacks process/cgroup/inode scoping predicates; verify unintended workloads are not disrupted."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "NodeGoat",
+      "repo": "OWASP/NodeGoat",
+      "ecosystem": "Node.js",
+      "commitSha": "c5cb68a",
+      "cohort": "vulnerable-target",
+      "role": "vulnerable-target",
+      "verdict": "fails",
+      "verdictLabel": "FAILS",
+      "scannedFiles": 102,
+      "durationMs": 34.08,
+      "totalFindings": 5,
+      "failingFindings": 3,
+      "cantTellCount": 2,
+      "ruleBreakdown": {
+        "CWE-94": 3,
+        "CWE-79": 2
+      },
+      "cweBreakdown": {
+        "CWE-94": 3
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm)",
+          "location": "app/routes/contributions.js:32",
+          "evidence": "const preTax = eval(req.body.preTax);"
+        },
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm)",
+          "location": "app/routes/contributions.js:33",
+          "evidence": "const afterTax = eval(req.body.afterTax);"
+        },
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm)",
+          "location": "app/routes/contributions.js:34",
+          "evidence": "const roth = eval(req.body.roth);"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "app/assets/vendor/html5shiv.js:6",
+          "evidence": "c=d.insertBefore(c.lastChild,d.firstChild);b.hasCSS=!!c}g||t(a,b);return a}var k=l.html5||{},s=/^<|^(?:button|map|select|textarea|object|ifr"
+        },
+        {
+          "ruleId": "CWE-79",
+          "severity": "medium",
+          "cwe": "CWE-79",
+          "category": "appsec",
+          "title": "Unescaped HTML / DOM sink (Unverified Reachability)",
+          "location": "config/env/development.js:11",
+          "evidence": "`<script>document.write(\"<script src='http://\" + (location.host || \"localhost\").split(\":\")[0] + \":35729/livereload.js'></\" + \"script>\");</sc"
+        }
+      ]
+    },
+    {
+      "slug": "juice-shop",
+      "repo": "juice-shop/juice-shop",
+      "ecosystem": "Node.js / TS",
+      "commitSha": "c9f9922",
+      "cohort": "vulnerable-target",
+      "role": "vulnerable-target",
+      "verdict": "fails",
+      "verdictLabel": "FAILS",
+      "scannedFiles": 1196,
+      "durationMs": 859.16,
+      "totalFindings": 86,
+      "failingFindings": 65,
+      "cantTellCount": 6,
+      "ruleBreakdown": {
+        "CWE-502": 6,
+        "CWE-798": 26,
+        "ARTEX-EDGE-001": 9,
+        "CWE-89": 13,
+        "CWE-116": 6,
+        "CWE-94": 6,
+        "CWE-78": 1,
+        "CWE-79": 16,
+        "CWE-327": 2,
+        "CWE-338": 1
+      },
+      "cweBreakdown": {
+        "CWE-502": 6,
+        "CWE-798": 26,
+        "CWE-200": 9,
+        "CWE-89": 13,
+        "CWE-116": 6,
+        "CWE-94": 5
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "server.ts:141",
+          "evidence": "const swaggerDocument = yaml.load(fs.readFileSync('./swagger.yml', 'utf8'))"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "critical",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "PEM Private Key",
+          "location": "infrastructure/terraform/networking.tf:171",
+          "evidence": "private_key      = \"-----BEGIN RSA PRIVATE KEY-----\\nMIICXAIBAAKBgQDNwqLEe9wgTXCbC7+RPdDbBbeqjdbs4kOPOIGzqLpXvJXlxxW8\\niMz0EaM4BKUqYsIa+ndv3"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "critical",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "PEM Private Key",
+          "location": "lib/insecurity.ts:21",
+          "evidence": "const privateKey = '-----BEGIN RSA PRIVATE KEY-----\\r\\nMIICXAIBAAKBgQDNwqLEe9wgTXCbC7+RPdDbBbeqjdbs4kOPOIGzqLpXvJXlxxW8iMz0EaM4BKUqYsIa+ndv3"
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "lib/scripts/lintConfig.ts:22",
+          "evidence": "configuration = yaml.load(await readFile(file, 'utf8'))"
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "routes/fileUpload.ts:114",
+          "evidence": "const yamlString = vm.runInContext('JSON.stringify(yaml.load(data))', sandbox, { timeout: 2000 })"
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "routes/vulnCodeFixes.ts:83",
+          "evidence": "const codingChallengeInfos = yaml.load(fs.readFileSync('./data/static/codefixes/' + key + '.info.yml', 'utf8'))"
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "routes/vulnCodeSnippet.ts:90",
+          "evidence": "const codingChallengeInfos = yaml.load(await fs.readFile('./data/static/codefixes/' + key + '.info.yml', { encoding: 'utf8' }))"
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "rsn/rsnUtil.ts:135",
+          "evidence": "return yaml.load(content) as ChallengeInfo"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "critical",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "PEM Private Key",
+          "location": "terraform/networking.tf:171",
+          "evidence": "private_key      = \"-----BEGIN RSA PRIVATE KEY-----\\nMIICXAIBAAKBgQDNwqLEe9wgTXCbC7+RPdDbBbeqjdbs4kOPOIGzqLpXvJXlxxW8\\niMz0EaM4BKUqYsIa+ndv3"
+        },
+        {
+          "ruleId": "ARTEX-EDGE-001",
+          "severity": "high",
+          "cwe": "CWE-200",
+          "category": "config",
+          "title": "Unauthenticated API spec or debug endpoint exposed (ARTEX recon surface)",
+          "location": "server.ts:311",
+          "evidence": "app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "data/static/users.yml:3",
+          "evidence": "password: '[REDACTED]'"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "data/static/users.yml:31",
+          "evidence": "password: '[REDACTED]'"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "data/static/users.yml:63",
+          "evidence": "password: 'OhG0…[REDACTED]…or!'"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "data/static/users.yml:88",
+          "evidence": "password: 'bW9j…[REDACTED]…mI='"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "data/static/users.yml:107",
+          "evidence": "password: 'mDLx…[REDACTED]…bJb'"
+        }
+      ]
+    },
+    {
+      "slug": "pygoat",
+      "repo": "adeyosemanputra/pygoat",
+      "ecosystem": "Python / Django",
+      "commitSha": "2aa4cc1",
+      "cohort": "vulnerable-target",
+      "role": "vulnerable-target",
+      "verdict": "fails",
+      "verdictLabel": "FAILS",
+      "scannedFiles": 451,
+      "durationMs": 133.91,
+      "totalFindings": 57,
+      "failingFindings": 18,
+      "cantTellCount": 19,
+      "ruleBreakdown": {
+        "CWE-502": 3,
+        "CWE-798": 10,
+        "CWE-94": 2,
+        "CWE-522": 3,
+        "CWE-79": 39
+      },
+      "cweBreakdown": {
+        "CWE-502": 3,
+        "CWE-798": 10,
+        "CWE-94": 2,
+        "CWE-522": 3
+      },
+      "sampleFindings": [
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "dockerized_labs/a9_uckv_lab/app.py:62",
+          "evidence": "data = yaml.load(file.stream, Loader=yaml.Loader)"
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "dockerized_labs/insec_des_lab/main.py:40",
+          "evidence": "user = pickle.loads(decoded_data)"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "critical",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Stripe Secret Key",
+          "location": "dockerized_labs/package_injection_lab/app.py:11",
+          "evidence": "\"api_key\": \"sk_l…[REDACTED]…def\","
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "critical",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Stripe Secret Key",
+          "location": "dockerized_labs/sec_misconfig/app.py:60",
+          "evidence": "\"STRIPE_API_KEY\": \"sk_l…[REDACTED]…nop\","
+        },
+        {
+          "ruleId": "CWE-502",
+          "severity": "critical",
+          "cwe": "CWE-502",
+          "category": "appsec",
+          "title": "Unsafe deserialization call",
+          "location": "dockerized_labs/software_integrity_lab/app.py:44",
+          "evidence": "admin = pickle.loads("
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "challenge/labs/business_logic_lab/app.py:5",
+          "evidence": "app.secret_key = \"busi…[REDACTED]…024\""
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "challenge/labs/security_headers_lab/app.py:15",
+          "evidence": "app.secret_key = \"secu…[REDACTED]…024\""
+        },
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm)",
+          "location": "dockerized_labs/a9_uckv_lab/app.py:94",
+          "evidence": "output = ImageMath.eval(expression, img=img, r=r, g=g, b=b)"
+        },
+        {
+          "ruleId": "CWE-94",
+          "severity": "high",
+          "cwe": "CWE-94",
+          "category": "appsec",
+          "title": "Dynamic code evaluation (eval / Function / vm)",
+          "location": "dockerized_labs/command_injection_lab/app.py:49",
+          "evidence": "output = eval(expression)"
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "dockerized_labs/crypto_failure_lab/app.py:7",
+          "evidence": "app.secret_key = \"cryp…[REDACTED]…key\""
+        },
+        {
+          "ruleId": "CWE-522",
+          "severity": "high",
+          "cwe": "CWE-522",
+          "category": "secrets",
+          "title": "URL Embedded Password",
+          "location": "dockerized_labs/sde/app.py:9",
+          "evidence": "\"postgresql://admin:[REDACTED]@localhost:5432/sensitive_db\""
+        },
+        {
+          "ruleId": "CWE-522",
+          "severity": "high",
+          "cwe": "CWE-522",
+          "category": "secrets",
+          "title": "URL Embedded Password",
+          "location": "dockerized_labs/sec_misconfig/app.py:12",
+          "evidence": "\"database_url\": \"postgresql://admin:[REDACTED]@localhost:5432/production\","
+        },
+        {
+          "ruleId": "CWE-522",
+          "severity": "high",
+          "cwe": "CWE-522",
+          "category": "secrets",
+          "title": "URL Embedded Password",
+          "location": "dockerized_labs/sec_misconfig/app.py:56",
+          "evidence": "\"DATABASE_URI\": \"postgresql://admin:[REDACTED]@production-db.internal:5432/users\","
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "AWS Access Key ID",
+          "location": "dockerized_labs/sec_misconfig/app.py:58",
+          "evidence": "\"AWS_ACCESS_KEY\": \"AKIA…[REDACTED]…DEF\","
+        },
+        {
+          "ruleId": "CWE-798",
+          "severity": "high",
+          "cwe": "CWE-798",
+          "category": "secrets",
+          "title": "Hardcoded Secret Assignment",
+          "location": "dockerized_labs/sensitive_data_exposure/entrypoint.sh:11",
+          "evidence": "echo \"from django.contrib.auth.models import User; from dataexposure.models import UserData; demo_user = User.objects.filter(username='demo'"
+        }
+      ]
+    }
+  ],
+  "cveReplays": [
+    {
+      "cve": "CVE-2021-21315",
+      "repo": "sebhildebrandt/systeminformation",
+      "fixSha": "07daa05",
+      "parentSha": "2e92938",
+      "cwe": "CWE-78",
+      "summary": "Command Injection in service lookup",
+      "changedSourceFiles": [
+        "lib/docker.js",
+        "lib/internet.js",
+        "lib/network.js",
+        "lib/processes.js"
+      ],
+      "prePatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 0,
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": [],
+        "topCantTell": []
+      },
+      "prePatchFileAudit": {
+        "verdict": "cant-tell",
+        "verdictLabel": "CAN'T TELL",
+        "failingCount": 0,
+        "cantTellCount": 27,
+        "topFindings": []
+      },
+      "postPatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 4,
+        "failingCount": 0,
+        "cantTellCount": 0
+      },
+      "detectedInPrePatch": true
+    },
+    {
+      "cve": "CVE-2022-25912",
+      "repo": "steveukx/git-js",
+      "fixSha": "7746480",
+      "parentSha": "47030d5",
+      "cwe": "CWE-78",
+      "summary": "simple-git ext transport RCE bypass",
+      "changedSourceFiles": [
+        "packages/babel-config/babel.config.js",
+        "packages/test-utils/src/expectations.ts",
+        "simple-git/src/git.js",
+        "simple-git/src/lib/plugins/timout-plugin.ts"
+      ],
+      "prePatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 0,
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": [],
+        "topCantTell": []
+      },
+      "prePatchFileAudit": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": []
+      },
+      "postPatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 19,
+        "failingCount": 0,
+        "cantTellCount": 0
+      },
+      "detectedInPrePatch": false
+    },
+    {
+      "cve": "CVE-2021-23337",
+      "repo": "lodash/lodash",
+      "fixSha": "3469357",
+      "parentSha": "ded9bc6",
+      "cwe": "CWE-94",
+      "summary": "Command / template code injection in _.template",
+      "changedSourceFiles": [
+        "lodash.js"
+      ],
+      "prePatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 0,
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": [],
+        "topCantTell": []
+      },
+      "prePatchFileAudit": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": []
+      },
+      "postPatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 2,
+        "failingCount": 0,
+        "cantTellCount": 0
+      },
+      "detectedInPrePatch": false
+    },
+    {
+      "cve": "CVE-2020-14343",
+      "repo": "yaml/pyyaml",
+      "fixSha": "a001f27",
+      "parentSha": "fe15062",
+      "cwe": "CWE-502",
+      "summary": "PyYAML FullLoader arbitrary code execution",
+      "changedSourceFiles": [
+        "lib/yaml/constructor.py",
+        "lib3/yaml/constructor.py"
+      ],
+      "prePatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 0,
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": [],
+        "topCantTell": []
+      },
+      "prePatchFileAudit": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "failingCount": 0,
+        "cantTellCount": 0,
+        "topFindings": []
+      },
+      "postPatchDiff": {
+        "verdict": "holds",
+        "verdictLabel": "HOLDS UP",
+        "changedFiles": 4,
+        "failingCount": 0,
+        "cantTellCount": 0
+      },
+      "detectedInPrePatch": false
+    }
+  ]
+}

@@ -1,26 +1,26 @@
 {
-  "version": "0.5.0",
-  "generatedAt": "2026-11-25T18:05:07.255Z",
+  "version": "0.6.0",
+  "generatedAt": "2026-11-27T16:23:54.521Z",
   "nodeVersion": "v26.12.0",
   "platform": "darwin-arm64",
   "workspace": "ephemeral-temp-repos",
   "summary": {
-    "totalScenarios": 24,
-    "exactMatches": 24,
+    "totalScenarios": 40,
+    "exactMatches": 40,
     "exactAccuracyPct": 100,
     "failsPrecisionPct": 100,
     "failsRecallPct": 100,
     "failsF1Pct": 100,
     "falsePositives": 0,
     "falseNegatives": 0,
-    "cleanScenarios": 8,
+    "cleanScenarios": 10,
     "cleanFalsePositives": 0,
     "cleanFalsePositiveRatePct": 0,
-    "cantTellExact": 4,
-    "cantTellTotal": 4,
-    "p50Ms": 18,
-    "p95Ms": 22.45,
-    "meanMs": 18.95
+    "cantTellExact": 9,
+    "cantTellTotal": 9,
+    "p50Ms": 24.1,
+    "p95Ms": 26.31,
+    "meanMs": 24.56
   },
   "domains": [
     {
@@ -28,48 +28,56 @@
       "total": 6,
       "passed": 6,
       "accuracyPct": 100,
-      "p50Ms": 18.35,
-      "p95Ms": 30.32
+      "p50Ms": 23.78,
+      "p95Ms": 41.04
     },
     {
       "domain": "Secrets & Masking",
       "total": 3,
       "passed": 3,
       "accuracyPct": 100,
-      "p50Ms": 17.76,
-      "p95Ms": 17.97
+      "p50Ms": 24.1,
+      "p95Ms": 24.28
     },
     {
       "domain": "Regressions & Precision",
       "total": 5,
       "passed": 5,
       "accuracyPct": 100,
-      "p50Ms": 18.69,
-      "p95Ms": 22.45
+      "p50Ms": 22.91,
+      "p95Ms": 23.77
     },
     {
       "domain": "Agent Guard",
       "total": 5,
       "passed": 5,
       "accuracyPct": 100,
-      "p50Ms": 18.45,
-      "p95Ms": 19.17
+      "p50Ms": 24.22,
+      "p95Ms": 25.33
     },
     {
       "domain": "Shirudo eBPF & Attest",
-      "total": 3,
-      "passed": 3,
+      "total": 12,
+      "passed": 12,
       "accuracyPct": 100,
-      "p50Ms": 18.45,
-      "p95Ms": 18.86
+      "p50Ms": 24.4,
+      "p95Ms": 26.31
+    },
+    {
+      "domain": "ARTEX Edge Defense",
+      "total": 7,
+      "passed": 7,
+      "accuracyPct": 100,
+      "p50Ms": 24.27,
+      "p95Ms": 25.5
     },
     {
       "domain": "Binaries & Refactors",
       "total": 2,
       "passed": 2,
       "accuracyPct": 100,
-      "p50Ms": 17.3,
-      "p95Ms": 17.86
+      "p50Ms": 22.18,
+      "p95Ms": 23.26
     }
   ],
   "scenarios": [
@@ -79,7 +87,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 30.32,
+      "durationMs": 41.04,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -89,7 +97,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 19.63,
+      "durationMs": 25.82,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -99,7 +107,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 17.89,
+      "durationMs": 23.78,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -109,7 +117,7 @@
       "expected": "cant-tell",
       "actual": "cant-tell",
       "exact": true,
-      "durationMs": 18.48,
+      "durationMs": 22.28,
       "findingsCount": 1,
       "cantTellCount": 1
     },
@@ -119,7 +127,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 18.35,
+      "durationMs": 22.99,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -129,7 +137,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 17.48,
+      "durationMs": 26.86,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -139,7 +147,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 17.97,
+      "durationMs": 24.28,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -149,7 +157,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 17.39,
+      "durationMs": 23.68,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -159,7 +167,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 17.76,
+      "durationMs": 24.1,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -169,7 +177,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 17.49,
+      "durationMs": 23.58,
       "findingsCount": 2,
       "cantTellCount": 0
     },
@@ -179,7 +187,7 @@
       "expected": "cant-tell",
       "actual": "cant-tell",
       "exact": true,
-      "durationMs": 20.35,
+      "durationMs": 22.76,
       "findingsCount": 0,
       "cantTellCount": 2
     },
@@ -189,7 +197,7 @@
       "expected": "cant-tell",
       "actual": "cant-tell",
       "exact": true,
-      "durationMs": 22.45,
+      "durationMs": 23.77,
       "findingsCount": 0,
       "cantTellCount": 1
     },
@@ -199,7 +207,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 18.69,
+      "durationMs": 22.91,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -209,7 +217,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 17.7,
+      "durationMs": 21.72,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -219,7 +227,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 19.17,
+      "durationMs": 25.33,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -229,7 +237,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 18.45,
+      "durationMs": 23.52,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -239,7 +247,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 18.84,
+      "durationMs": 22.74,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -249,7 +257,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 17.9,
+      "durationMs": 25.15,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -259,7 +267,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 17.96,
+      "durationMs": 24.22,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -269,7 +277,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 18,
+      "durationMs": 24.41,
       "findingsCount": 1,
       "cantTellCount": 0
     },
@@ -279,7 +287,7 @@
       "expected": "fails",
       "actual": "fails",
       "exact": true,
-      "durationMs": 18.86,
+      "durationMs": 23.93,
       "findingsCount": 1,
       "cantTellCount": 1
     },
@@ -289,7 +297,167 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 18.45,
+      "durationMs": 25.92,
+      "findingsCount": 0,
+      "cantTellCount": 0
+    },
+    {
+      "id": "shirudo-s04-fmodret-internal-unverified",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "cant-tell",
+      "actual": "cant-tell",
+      "exact": true,
+      "durationMs": 24.4,
+      "findingsCount": 0,
+      "cantTellCount": 1
+    },
+    {
+      "id": "shirudo-s05-fmodret-sleepable-and-eagain",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 25.82,
+      "findingsCount": 3,
+      "cantTellCount": 0
+    },
+    {
+      "id": "shirudo-s06-fmodret-prefer-lsm",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "cant-tell",
+      "actual": "cant-tell",
+      "exact": true,
+      "durationMs": 23.48,
+      "findingsCount": 0,
+      "cantTellCount": 1
+    },
+    {
+      "id": "shirudo-s07-policy-map-mutation",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 23.92,
+      "findingsCount": 1,
+      "cantTellCount": 0
+    },
+    {
+      "id": "shirudo-s08-beefile-omitted-selector",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "cant-tell",
+      "actual": "cant-tell",
+      "exact": true,
+      "durationMs": 26.31,
+      "findingsCount": 0,
+      "cantTellCount": 1
+    },
+    {
+      "id": "shirudo-s09-rodata-shell-generator",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 24.55,
+      "findingsCount": 1,
+      "cantTellCount": 0
+    },
+    {
+      "id": "shirudo-s10-beefile-structural-invariants",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 23.8,
+      "findingsCount": 3,
+      "cantTellCount": 0
+    },
+    {
+      "id": "shirudo-s11-tpm-workflow-bypasses",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 24.98,
+      "findingsCount": 3,
+      "cantTellCount": 1
+    },
+    {
+      "id": "shirudo-s12-clean-control",
+      "domain": "Shirudo eBPF & Attest",
+      "expected": "holds",
+      "actual": "holds",
+      "exact": true,
+      "durationMs": 24.29,
+      "findingsCount": 0,
+      "cantTellCount": 0
+    },
+    {
+      "id": "artex-a01-swagger-graphql-unauth",
+      "domain": "ARTEX Edge Defense",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 23.84,
+      "findingsCount": 2,
+      "cantTellCount": 0
+    },
+    {
+      "id": "artex-a02-prod-sourcemap-exposed",
+      "domain": "ARTEX Edge Defense",
+      "expected": "cant-tell",
+      "actual": "cant-tell",
+      "exact": true,
+      "durationMs": 24.27,
+      "findingsCount": 0,
+      "cantTellCount": 1
+    },
+    {
+      "id": "artex-a03-oauth-state-open-redirect",
+      "domain": "ARTEX Edge Defense",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 24.27,
+      "findingsCount": 2,
+      "cantTellCount": 0
+    },
+    {
+      "id": "artex-a04-credentialed-wildcard-cors",
+      "domain": "ARTEX Edge Defense",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 23.61,
+      "findingsCount": 1,
+      "cantTellCount": 0
+    },
+    {
+      "id": "artex-a05-backup-skip-auth",
+      "domain": "ARTEX Edge Defense",
+      "expected": "fails",
+      "actual": "fails",
+      "exact": true,
+      "durationMs": 24.31,
+      "findingsCount": 1,
+      "cantTellCount": 0
+    },
+    {
+      "id": "artex-a06-unverified-admin-route",
+      "domain": "ARTEX Edge Defense",
+      "expected": "cant-tell",
+      "actual": "cant-tell",
+      "exact": true,
+      "durationMs": 25.5,
+      "findingsCount": 0,
+      "cantTellCount": 1
+    },
+    {
+      "id": "artex-a07-hardened-edge-clean-control",
+      "domain": "ARTEX Edge Defense",
+      "expected": "holds",
+      "actual": "holds",
+      "exact": true,
+      "durationMs": 24.64,
       "findingsCount": 0,
       "cantTellCount": 0
     },
@@ -299,7 +467,7 @@
       "expected": "cant-tell",
       "actual": "cant-tell",
       "exact": true,
-      "durationMs": 17.3,
+      "durationMs": 22.18,
       "findingsCount": 0,
       "cantTellCount": 1
     },
@@ -309,7 +477,7 @@
       "expected": "holds",
       "actual": "holds",
       "exact": true,
-      "durationMs": 17.86,
+      "durationMs": 23.26,
       "findingsCount": 0,
       "cantTellCount": 0
     }

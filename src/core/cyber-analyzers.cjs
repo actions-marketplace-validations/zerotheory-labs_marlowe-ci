@@ -5,6 +5,7 @@ const net = require('node:net');
 const tls = require('node:tls');
 const { createHash } = require('node:crypto');
 const { SECRET_RULES, maskToken, isPrivateOrReservedIp, assertTargetInScope, redactSecrets } = require('./cyber-scope.cjs');
+const { analyzeAgenticBehavior } = require('./artex-defense.cjs');
 
 const MAX_ARTIFACT_BYTES = 10 * 1024 * 1024;
 const RESULT_BUDGET = 22000;
@@ -49,14 +50,14 @@ async function openRegularBuffer(file, maxBytes = MAX_ARTIFACT_BYTES) {
 const CODE_RULES = [
   { id: 'cmd-injection', category: 'injection', severity: 'high', cwe: 'CWE-78', title: 'Potential OS Command Injection sink', regex: /\b(?:child_process\s*\.\s*(?:exec|execSync)|execSync|os\.system|popen)\s*\(|\bexec\s*\(\s*(?:`[^`\n]*\$\{|[^)\n]*\+)|subprocess\.(?:Popen|run|call|check_output)\s*\([^)\n]*shell\s*=\s*True/ },
   { id: 'dynamic-code-exec', category: 'injection', severity: 'high', cwe: 'CWE-94', title: 'Dynamic code evaluation (eval / Function / vm)', regex: /\beval\s*\(\s*[^)\s]|\b(?:setTimeout|setInterval)\s*\(\s*['"`]|\bnew\s+Function\s*\(|\bvm\.runIn(?:New|This)?Context\s*\(/ },
-  { id: 'sql-concat', category: 'injection', severity: 'high', cwe: 'CWE-89', title: 'Unparameterized SQL string interpolation', regex: /\b(?:SELECT|INSERT\s+INTO|UPDATE|DELETE\s+FROM)\b[^\n]{0,120}(?:\$\{|['"]\s*\+\s*[a-zA-Z_$]|%\s*\(?[a-zA-Z_])/i },
+  { id: 'sql-concat', category: 'injection', severity: 'high', cwe: 'CWE-89', title: 'Unparameterized SQL string interpolation', regex: /\b(?:SELECT\s+[^\n;]{1,80}\bFROM\b|INSERT\s+INTO\b|UPDATE\s+[a-zA-Z_`"\[]+\s+SET\b|DELETE\s+FROM\b)[^\n]{0,120}(?:\$\{|['"]\s*\+\s*[a-zA-Z_$]|%\s*\(?[a-zA-Z_])/i },
   {
     id: 'dom-xss',
     category: 'xss',
     severity: 'medium',
     cwe: 'CWE-79',
     title: 'Unescaped HTML / DOM sink',
-    regex: /\.(?:innerHTML|outerHTML)\s*=(?!=)|\bdangerouslySetInnerHTML\b|\bdocument\.write\s*\(|\bv-html\s*=/,
+    regex: /\.(?:innerHTML|outerHTML)\s*=(?!=)|\bdangerouslySetInnerHTML\s*=\s*\{\{\s*__html\s*:\s*[^'"`\s]|\bdocument\.write\s*\(|\bv-html\s*=/,
     filter: trimmed => !/\.(?:innerHTML|outerHTML)\s*=\s*(?:''|""|``|'[^']*'|"(?:[^"\\]|\\.)*"|`[^`$]*`)\s*;?\s*$/.test(trimmed)
   },
   { id: 'insecure-deserialize', category: 'deserialization', severity: 'critical', cwe: 'CWE-502', title: 'Unsafe deserialization call', regex: /\b(?:pickle\.loads?|marshal\.loads?|yaml\.load\s*\([^)\n]*(?!SafeLoader)|unserialize\s*\()/ },
@@ -132,10 +133,25 @@ async function auditCodePatterns(root, startDir, { category = '', relativePath, 
     let text;
     try { text = await readText(file); } catch { continue; }
     const lines = text.split('\n');
+    const isHtmlTemplate = /\.(?:html?|ejs|hbs|handlebars|njk|jinja2?|twig)$/i.test(rel);
+    const clientJsRules = new Set(['dynamic-code-exec', 'dom-xss', 'insecure-random', 'permissive-cors']);
+    let inScriptBlock = false;
     for (let i = 0; i < lines.length; i++) {
       const raw = lines[i].replace(/\r$/, ''), trimmed = raw.trim();
+      let lineInScript = false;
+      if (isHtmlTemplate) {
+        const opensScript = /<script(?:\s+(?![^>]*type\s*=\s*['"](?:application\/(?:ld\+)?json|text\/(?:template|html|plain))['"])[^>]*)?>/i.test(raw);
+        const closesScript = /<\/script>/i.test(raw);
+        lineInScript = inScriptBlock || opensScript;
+        if (opensScript && !closesScript) inScriptBlock = true;
+        if (closesScript) inScriptBlock = false;
+      }
       if (!trimmed || trimmed.length > 1000 || trimmed.startsWith('//') || (trimmed.startsWith('#') && !trimmed.startsWith('#!'))) continue;
       for (const rule of activeRules) {
+        if (isHtmlTemplate) {
+          if (!lineInScript && !(rule.id === 'dom-xss' && /\bv-html\s*=/i.test(raw))) continue;
+          if (lineInScript && !clientJsRules.has(rule.id)) continue;
+        }
         if (!rule.regex.test(raw) || (rule.filter && !rule.filter(trimmed))) continue;
         const item = { path: rel, line: i + 1, ruleId: rule.id, category: rule.category, severity: rule.severity, cwe: rule.cwe, title: rule.title, verificationRequired: true, snippet: redactSecrets(trimmed.slice(0, 220)).text };
         if (matches.length >= 160 || (used += JSON.stringify(item).length) > RESULT_BUDGET) { state.truncated = true; break scan; }
@@ -684,7 +700,7 @@ async function analyzeLogs(file, relPath, { filter = '' }, signal) {
   const text = buf.toString('utf8');
   const lines = text.split(/\r?\n/);
   const needle = filter.trim().toLowerCase();
-  const ipCounts = new Map(), statusCounts = {}, sigCounts = {}, alerts = [];
+  const ipCounts = new Map(), statusCounts = {}, sigCounts = {}, alerts = [], analyzedLineEntries = [];
   let matchedLines = 0, jsonLines = 0;
   for (let i = 0; i < lines.length; i++) {
     if ((i & 2047) === 0) signal.throwIfAborted();
@@ -692,6 +708,7 @@ async function analyzeLogs(file, relPath, { filter = '' }, signal) {
     if (!line) continue;
     if (needle && !line.toLowerCase().includes(needle)) continue;
     matchedLines++;
+    analyzedLineEntries.push({ line: i + 1, text: line });
     if (line.startsWith('{') && line.endsWith('}')) jsonLines++;
     const ipMatch = /\b(?:\d{1,3}\.){3}\d{1,3}\b/.exec(line);
     if (ipMatch && net.isIP(ipMatch[0]) === 4) ipCounts.set(ipMatch[0], (ipCounts.get(ipMatch[0]) || 0) + 1);
@@ -711,6 +728,18 @@ async function analyzeLogs(file, relPath, { filter = '' }, signal) {
       }
     }
   }
+  const agenticBehavior = analyzeAgenticBehavior(analyzedLineEntries, relPath);
+  if (agenticBehavior.detected) {
+    sigCounts['artex-agentic-behavior'] = agenticBehavior.indicators.length;
+    alerts.unshift({
+      line: agenticBehavior.indicators[0]?.line || 1,
+      type: 'artex-agentic-behavior',
+      ruleId: agenticBehavior.ruleId,
+      label: 'Agentic Machine-Speed Attack Behavior (ARTEX-style)',
+      mitre: agenticBehavior.mitre,
+      sample: redactSecrets(agenticBehavior.indicators.map(x => x.summary).join(' | ').slice(0, 240)).text
+    });
+  }
   const topIps = [...ipCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([ip, count]) => ({ ip, count, private: isPrivateOrReservedIp(ip) }));
   return {
     path: relPath,
@@ -721,7 +750,8 @@ async function analyzeLogs(file, relPath, { filter = '' }, signal) {
     signatureCounts: sigCounts,
     topSourceIps: topIps,
     alerts,
-    summary: `Analyzed ${matchedLines} log line(s) in ${relPath}: ${alerts.length} suspicious event sample(s) across ${Object.keys(sigCounts).length} detection signature(s).`
+    agenticBehavior,
+    summary: `Analyzed ${matchedLines} log line(s) in ${relPath}: ${alerts.length} suspicious event sample(s) across ${Object.keys(sigCounts).length} detection signature(s)${agenticBehavior.detected ? ` [ARTEX-BEHAV-001 ${agenticBehavior.confidence} confidence]` : ''}.`
   };
 }
 
@@ -993,7 +1023,7 @@ async function scanWorkspaceDna(root, { findings = [], tools = [], maxFiles = 26
 
 const REACH_SOURCE_EXT_RE = /\.(?:[cm]?[jt]sx?|py|go)$/i;
 const REACH_SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'vendor', 'coverage', '.next', 'release', 'playwright-report', 'test-results']);
-const REACH_TEST_FILE_RE = /(?:^|\/)(?:test|tests|__tests__)\/|(?:\.(?:test|spec)\.[cm]?[jt]sx?|_test\.(?:go|py)|test_[^/]+\.py)$/i;
+const REACH_TEST_FILE_RE = /(?:^|\/)(?:tests?|testing|__tests__|testdata)\/|(?:\.(?:test|spec)\.[cm]?[jt]sx?|_test\.(?:go|py)|test_[^/]+\.py)$/i;
 const REACH_PROTECTED_RE = /^\.(?:env(?:\.|$)|ssh$|aws$|gnupg$|npmrc$|netrc$|shirudo$|marlowe)|shirudo-keys/i;
 
 function detectExternalIngress(text) {
